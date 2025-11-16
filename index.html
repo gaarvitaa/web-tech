@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduSphere - Learn, Grow, Succeed</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+      <div class="login-container">
+        <div class="logo">
+          <h1>EduSphere</h1>
+          <p>Learn, Grow, Succeed</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter your username"
+            />
+            <div class="error-msg" id="usernameError">
+              Username must be at least 4 characters
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" />
+            <div class="error-msg" id="emailError">
+              Please enter a valid email address
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+      <div class="modal-content">
+        <div class="modal-icon">✓</div>
+        <h2>Login Successful</h2>
+        <p>Welcome to EduSphere! Redirecting...</p>
+      </div>
+    </div>
+
+    <!-- Course Catalog Page -->
+    <div class="catalog-page" id="catalogPage">
+      <header class="header">
+        <div class="header-content">
+          <h1>EduSphere</h1>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar"></div>
+            <span id="userName"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <div class="page-title">
+          <h2>Explore Courses</h2>
+          <p>Choose from our selection of courses to advance your skills</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterCourses('All')">
+            All Courses
+          </button>
+          <button class="filter-btn" onclick="filterCourses('Tech')">
+            Technology
+          </button>
+          <button class="filter-btn" onclick="filterCourses('Creative')">
+            Creative
+          </button>
+          <button class="filter-btn" onclick="filterCourses('Business')">
+            Business
+          </button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </div>
+
+    <!-- Course Detail Page -->
+    <div class="detail-page" id="detailPage">
+      <header class="header">
+        <div class="header-content">
+          <h1>EduSphere</h1>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar2"></div>
+            <span id="userName2"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="detail-hero">
+        <div class="detail-hero-content">
+          <h2 id="courseTitle"></h2>
+          <p id="courseSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <button class="btn-back" onclick="backToCatalog()">
+          ← Back to Courses
+        </button>
+        <div class="detail-grid">
+          <div class="detail-main">
+            <h3>About This Course</h3>
+            <p id="courseOverview"></p>
+
+            <div class="instructor-info">
+              <div class="instructor-avatar" id="instructorAvatar"></div>
+              <div class="instructor-details">
+                <h4 id="instructorName"></h4>
+                <p id="instructorTitle"></p>
+              </div>
+            </div>
+
+            <button class="btn-quiz" onclick="startQuiz()">Start Quiz</button>
+          </div>
+
+          <div class="detail-sidebar">
+            <div class="resources">
+              <h4>Course Resources</h4>
+              <div id="resourcesList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div class="quiz-page" id="quizPage">
+      <header class="header">
+        <div class="header-content">
+          <h1>EduSphere</h1>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar3"></div>
+            <span id="userName3"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <h2 id="quizTitle"></h2>
+          <div class="quiz-progress" id="quizProgress"></div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="quiz-actions">
+          <button class="btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Results Modal -->
+    <div class="modal" id="resultsModal">
+      <div class="modal-content">
+        <div class="score-display">
+          <div class="score-circle" id="scoreCircle"></div>
+          <h2>Quiz Complete!</h2>
+          <p id="scoreMessage"></p>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn-submit" onclick="backToCatalog()">
+            Return to Courses
+          </button>
+          <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
